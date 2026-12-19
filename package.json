@@ -1,0 +1,12 @@
+{
+  "name": "factory-playground",
+  "private": true,
+  "type": "module",
+  "description": "The Board: a dependency-free static web app, tested with node --test.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

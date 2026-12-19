@@ -1,0 +1,72 @@
+// Pure logic for The Board. No DOM access here, so every function can be
+// tested with `node --test`. Rendering lives in app.js.
+
+/** Pad a number to two digits: 7 -> "07". */
+export function pad2(n) {
+  return String(n).padStart(2, "0");
+}
+
+/** Format a Date as HH:MM:SS in local time (24-hour clock). */
+export function formatTime(date) {
+  return `${pad2(date.getHours())}:${pad2(date.getMinutes())}:${pad2(date.getSeconds())}`;
+}
+
+/** Format a Date as a readable day, e.g. "Saturday, 19 December 2026". */
+export function formatDate(date, locale = "en-GB") {
+  return date.toLocaleDateString(locale, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+/**
+ * Counter state transitions. Actions: "increment", "decrement", "reset".
+ * The count never goes below `min` (default 0). Unknown actions leave it alone.
+ */
+export function nextCount(count, action, { min = 0 } = {}) {
+  switch (action) {
+    case "increment":
+      return count + 1;
+    case "decrement":
+      return Math.max(min, count - 1);
+    case "reset":
+      return min;
+    default:
+      return count;
+  }
+}
+
+export const QUOTES = [
+  { text: "Simplicity is prerequisite for reliability.", author: "Edsger W. Dijkstra" },
+  { text: "Make it work, make it right, make it fast.", author: "Kent Beck" },
+  { text: "The best way to get a good idea is to get a lot of ideas.", author: "Linus Pauling" },
+  { text: "Programs must be written for people to read.", author: "Harold Abelson" },
+  { text: "Done is better than perfect.", author: "Sheryl Sandberg" },
+  { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+  { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
+];
+
+/** Whole days since 1970-01-01 for the local calendar day of `date`. */
+export function dayNumber(date) {
+  const utcMidnight = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  return Math.floor(utcMidnight / 86_400_000);
+}
+
+/** Pick the quote for a given day. Same day, same quote; next day, next quote. */
+export function quoteOfTheDay(date, quotes = QUOTES) {
+  if (quotes.length === 0) return null;
+  return quotes[dayNumber(date) % quotes.length];
+}
+
+/** Choose the theme to use: a saved choice wins, otherwise follow the system. */
+export function resolveTheme(saved, systemPrefersDark) {
+  if (saved === "light" || saved === "dark") return saved;
+  return systemPrefersDark ? "dark" : "light";
+}
+
+/** The theme a toggle switches to. */
+export function toggleTheme(theme) {
+  return theme === "dark" ? "light" : "dark";
+}
