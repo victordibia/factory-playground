@@ -70,3 +70,16 @@ export function resolveTheme(saved, systemPrefersDark) {
 export function toggleTheme(theme) {
   return theme === "dark" ? "light" : "dark";
 }
+
+/**
+ * Roll a die with `sides` faces (default 6) and return a whole number from 1
+ * to `sides`. `random` returns a number in [0, 1), like Math.random, and can
+ * be replaced in tests.
+ */
+export function rollDie(sides = 6, random = Math.random) {
+  if (!Number.isInteger(sides) || sides < 1) {
+    throw new RangeError("sides must be a positive whole number");
+  }
+  const r = Math.min(Math.max(random(), 0), 1 - Number.EPSILON);
+  return Math.floor(r * sides) + 1;
+}

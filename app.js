@@ -6,6 +6,7 @@ import {
   nextCount,
   quoteOfTheDay,
   resolveTheme,
+  rollDie,
   toggleTheme,
 } from "./widgets.js";
 
@@ -78,6 +79,23 @@ const WIDGETS = [
       cite.textContent = quote.author;
       figure.append(text, cite);
       body.append(figure);
+    },
+  },
+  {
+    id: "dice",
+    title: "Dice roller",
+    mount(body) {
+      const result = document.createElement("p");
+      result.className = "dice-value";
+      result.setAttribute("aria-live", "polite");
+      result.textContent = "–";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Roll a six-sided die";
+      button.addEventListener("click", () => {
+        result.textContent = `You rolled ${rollDie(6)}`;
+      });
+      body.append(result, button);
     },
   },
 ];
