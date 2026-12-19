@@ -9,6 +9,7 @@ import {
   QUOTES,
   resolveTheme,
   toggleTheme,
+  rollDie,
 } from "../widgets.js";
 
 test("pad2 pads single digits", () => {
@@ -67,4 +68,26 @@ test("resolveTheme prefers a saved choice, then the system setting", () => {
 test("toggleTheme flips between light and dark", () => {
   assert.equal(toggleTheme("light"), "dark");
   assert.equal(toggleTheme("dark"), "light");
+});
+
+test("rollDie maps the random source onto 1 to 6", () => {
+  assert.equal(rollDie(6, () => 0), 1);
+  assert.equal(rollDie(6, () => 0.5), 4);
+  assert.equal(rollDie(6, () => 0.9999999), 6);
+  assert.equal(rollDie(6, () => 1), 6);
+});
+
+test("rollDie with Math.random stays a whole number from 1 to 6 and hits every face", () => {
+  const seen = new Set();
+  for (let i = 0; i < 1000; i++) {
+    const roll = rollDie();
+    assert.ok(Number.isInteger(roll) && roll >= 1 && roll <= 6, `bad roll ${roll}`);
+    seen.add(roll);
+  }
+  assert.equal(seen.size, 6);
+});
+
+test("rollDie rejects invalid side counts", () => {
+  assert.throws(() => rollDie(0), RangeError);
+  assert.throws(() => rollDie(2.5), RangeError);
 });

@@ -114,7 +114,8 @@ h2 {
 }
 
 .clock-time,
-.counter-value {
+.counter-value,
+.dice-value {
   font-size: 2.5rem;
   font-variant-numeric: tabular-nums;
   margin: 0;
