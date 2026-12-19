@@ -2,7 +2,7 @@
 
 A small web app that friends build together by steering coding agents from chat, via Factory. Deployed to GitHub Pages.
 
-Live site: https://victordibia.github.io/factory-playground/
+Live site: https://victordibia.github.io/factory-playground/ (it redirects to https://victordibia.com/factory-playground/, because the account's user site uses the custom domain victordibia.com).
 
 The Board is a page of small widgets: a clock, a counter and a quote of the day. Each widget is a few lines of code, so it is easy to ask for a new one or a change to an existing one.
 
