@@ -4,7 +4,7 @@ A small web app that friends build together by steering coding agents from chat,
 
 Live site: https://victordibia.github.io/factory-playground/ (it redirects to https://victordibia.com/factory-playground/, because the account's user site uses the custom domain victordibia.com).
 
-The Board is a page of small widgets: a clock, a counter and a quote of the day. Each widget is a few lines of code, so it is easy to ask for a new one or a change to an existing one.
+The Board is a page of small widgets: a clock, a counter, a quote of the day, a dice roller and a New Year countdown. Each widget is a few lines of code, so it is easy to ask for a new one or a change to an existing one.
 
 ## Ask for a change
 
@@ -25,7 +25,7 @@ There is no build step and there are no dependencies.
 | `index.html` | The page shell |
 | `styles.css` | Styles, with light and dark themes as color tokens |
 | `app.js` | Rendering: the list of widgets (`WIDGETS`) and how each one fills its card |
-| `widgets.js` | Pure logic (formatting, the counter, the quote picker, theme choice), no DOM |
+| `widgets.js` | Pure logic (formatting, the counter, the quote picker, theme choice, the New Year countdown), no DOM |
 | `test/widgets.test.js` | Tests for `widgets.js` |
 
 To add a widget: put its logic in `widgets.js` with a test, then add an entry to `WIDGETS` in `app.js`.

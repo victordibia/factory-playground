@@ -1,7 +1,11 @@
 // The Board: renders each widget into a card. To add a widget, write its
 // logic in widgets.js (with a test), then add an entry to WIDGETS below.
 import {
+  countdownParts,
+  formatCountdown,
   formatTime,
+  isNewYearsDay,
+  nextNewYear,
   formatDate,
   nextCount,
   quoteOfTheDay,
@@ -96,6 +100,32 @@ const WIDGETS = [
         result.textContent = `You rolled ${rollDie(6)}`;
       });
       body.append(result, button);
+    },
+  },
+  {
+    id: "new-year",
+    title: "New Year countdown",
+    mount(body) {
+      // No aria-live: this text changes every second.
+      const value = document.createElement("p");
+      value.className = "countdown-value";
+      const label = document.createElement("p");
+      label.className = "muted";
+      body.append(value, label);
+      const tick = () => {
+        const now = new Date();
+        if (isNewYearsDay(now)) {
+          value.textContent = "Happy New Year!";
+          label.textContent = `Welcome to ${now.getFullYear()}.`;
+        } else {
+          const target = nextNewYear(now);
+          value.textContent = formatCountdown(countdownParts(now, target));
+          label.textContent = `until 1 January ${target.getFullYear()}`;
+        }
+      };
+      tick();
+      const timer = setInterval(tick, 1000);
+      return () => clearInterval(timer);
     },
   },
 ];
