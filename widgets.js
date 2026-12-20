@@ -83,3 +83,33 @@ export function rollDie(sides = 6, random = Math.random) {
   const r = Math.min(Math.max(random(), 0), 1 - Number.EPSILON);
   return Math.floor(r * sides) + 1;
 }
+
+/** Midnight (local time) on the first New Year's Day after `date`. */
+export function nextNewYear(date) {
+  return new Date(date.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
+}
+
+/** True when `date` falls on 1 January (local time). */
+export function isNewYearsDay(date) {
+  return date.getMonth() === 0 && date.getDate() === 1;
+}
+
+/**
+ * Split the time from `now` until `target` into whole days, hours, minutes
+ * and seconds (rounded down). A target in the past counts as zero.
+ */
+export function countdownParts(now, target) {
+  const totalSeconds = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
+  return {
+    days: Math.floor(totalSeconds / 86_400),
+    hours: Math.floor((totalSeconds % 86_400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+  };
+}
+
+/** Format countdown parts, e.g. "11 days 04:05:06" or "1 day 00:00:00". */
+export function formatCountdown({ days, hours, minutes, seconds }) {
+  const unit = days === 1 ? "day" : "days";
+  return `${days} ${unit} ${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+}

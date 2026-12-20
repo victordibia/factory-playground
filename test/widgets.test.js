@@ -10,6 +10,10 @@ import {
   resolveTheme,
   toggleTheme,
   rollDie,
+  nextNewYear,
+  isNewYearsDay,
+  countdownParts,
+  formatCountdown,
 } from "../widgets.js";
 
 test("pad2 pads single digits", () => {
@@ -90,4 +94,44 @@ test("rollDie with Math.random stays a whole number from 1 to 6 and hits every f
 test("rollDie rejects invalid side counts", () => {
   assert.throws(() => rollDie(0), RangeError);
   assert.throws(() => rollDie(2.5), RangeError);
+});
+
+test("nextNewYear is local midnight on 1 January of the following year", () => {
+  const target = nextNewYear(new Date(2026, 11, 20, 15, 30));
+  assert.equal(target.getTime(), new Date(2027, 0, 1, 0, 0, 0).getTime());
+  assert.equal(nextNewYear(new Date(2027, 0, 1, 0, 0, 0)).getFullYear(), 2028);
+  assert.equal(nextNewYear(new Date(2026, 11, 31, 23, 59, 59)).getFullYear(), 2027);
+});
+
+test("isNewYearsDay is true only on 1 January", () => {
+  assert.equal(isNewYearsDay(new Date(2027, 0, 1, 0, 0, 0)), true);
+  assert.equal(isNewYearsDay(new Date(2027, 0, 1, 23, 59, 59)), true);
+  assert.equal(isNewYearsDay(new Date(2026, 11, 31, 23, 59, 59)), false);
+  assert.equal(isNewYearsDay(new Date(2027, 0, 2)), false);
+});
+
+test("countdownParts splits the remaining time into days, hours, minutes, seconds", () => {
+  const now = new Date(2026, 11, 20, 19, 54, 54);
+  const target = new Date(2026, 11, 31, 23, 59, 59);
+  assert.deepEqual(countdownParts(now, target), { days: 11, hours: 4, minutes: 5, seconds: 5 });
+  assert.deepEqual(
+    countdownParts(new Date(2026, 11, 31, 23, 59, 59), new Date(2027, 0, 1)),
+    { days: 0, hours: 0, minutes: 0, seconds: 1 },
+  );
+});
+
+test("countdownParts rounds partial seconds down and never goes negative", () => {
+  const target = new Date(2027, 0, 1);
+  assert.deepEqual(countdownParts(new Date(target.getTime() - 1500), target), {
+    days: 0, hours: 0, minutes: 0, seconds: 1,
+  });
+  assert.deepEqual(countdownParts(new Date(2027, 0, 1, 0, 0, 5), target), {
+    days: 0, hours: 0, minutes: 0, seconds: 0,
+  });
+});
+
+test("formatCountdown pads the clock and pluralises days", () => {
+  assert.equal(formatCountdown({ days: 11, hours: 4, minutes: 5, seconds: 6 }), "11 days 04:05:06");
+  assert.equal(formatCountdown({ days: 1, hours: 0, minutes: 0, seconds: 0 }), "1 day 00:00:00");
+  assert.equal(formatCountdown({ days: 0, hours: 23, minutes: 59, seconds: 59 }), "0 days 23:59:59");
 });
