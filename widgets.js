@@ -30,7 +30,7 @@ export function nextCount(count, action, { min = 0, step = 1 } = {}) {
     case "increment":
       return count + step;
     case "decrement":
-      return count - step;
+      return Math.max(min, count - step);
     case "reset":
       return min;
     default:
