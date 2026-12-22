@@ -23,14 +23,14 @@ export function formatDate(date, locale = "en-GB") {
 
 /**
  * Counter state transitions. Actions: "increment", "decrement", "reset".
- * The count never goes below `min` (default 0). Unknown actions leave it alone.
+ * The count moves by `step` (default 1) and never goes below `min` (default 0). Unknown actions leave it alone.
  */
-export function nextCount(count, action, { min = 0 } = {}) {
+export function nextCount(count, action, { min = 0, step = 1 } = {}) {
   switch (action) {
     case "increment":
-      return count + 1;
+      return count + step;
     case "decrement":
-      return Math.max(min, count - 1);
+      return count - step;
     case "reset":
       return min;
     default:
