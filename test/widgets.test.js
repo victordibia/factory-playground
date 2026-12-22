@@ -37,6 +37,13 @@ test("nextCount never goes below the minimum", () => {
   assert.equal(nextCount(-5, "decrement", { min: -5 }), -5);
 });
 
+test("nextCount moves by a custom step and still respects the minimum", () => {
+  assert.equal(nextCount(0, "increment", { step: 5 }), 5);
+  assert.equal(nextCount(10, "decrement", { step: 3 }), 7);
+  assert.equal(nextCount(2, "decrement", { step: 5 }), 0);
+  assert.equal(nextCount(-3, "decrement", { min: -5, step: 5 }), -5);
+});
+
 test("nextCount ignores unknown actions", () => {
   assert.equal(nextCount(4, "explode"), 4);
 });
