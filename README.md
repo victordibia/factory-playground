@@ -16,6 +16,10 @@ In the **Build together** room, write:
 
 For example, `@factory work on a widget that counts down to New Year's Day` or `@factory work on making the counter remember its value`. Factory runs a coding agent, opens a pull request, and the tests run on it. When the pull request is merged, the site deploys and the room shows "deploying to production: succeeded".
 
+## Name
+
+The project that maintains this playground was renamed from Factory to Ozi on 2026-12-21.
+
 ## How it is built
 
 There is no build step and there are no dependencies.
