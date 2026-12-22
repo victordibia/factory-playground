@@ -1,6 +1,6 @@
 # The Board
 
-A small web app that friends build together by steering coding agents from chat, via Factory. Deployed to GitHub Pages.
+A small web app that friends build together by steering coding agents from chat, via Ozi. Deployed to GitHub Pages.
 
 Live site: https://victordibia.github.io/factory-playground/ (it redirects to https://victordibia.com/factory-playground/, because the account's user site uses the custom domain victordibia.com).
 
@@ -11,7 +11,7 @@ The Board is a page of small widgets: a clock, a counter, a quote of the day, a 
 In the **Build together** room, write:
 
 ```
-@factory work on <idea>
+@ozi work on <idea>
 ```
 
 For example, `@factory work on a widget that counts down to New Year's Day` or `@factory work on making the counter remember its value`. Factory runs a coding agent, opens a pull request, and the tests run on it. When the pull request is merged, the site deploys and the room shows "deploying to production: succeeded".
